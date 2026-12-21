@@ -1,0 +1,42 @@
+html {
+  scroll-behavior: smooth;
+}
+
+body.page-transition-ready {
+  animation: page-enter 420ms cubic-bezier(0.22, 1, 0.36, 1) both;
+  transition:
+    opacity 220ms ease,
+    transform 220ms cubic-bezier(0.22, 1, 0.36, 1),
+    filter 220ms ease;
+  will-change: opacity, transform;
+}
+
+body.page-transition-ready.page-leaving {
+  opacity: 0;
+  transform: translateY(8px) scale(0.995);
+  filter: saturate(0.9);
+  pointer-events: none;
+}
+
+@keyframes page-enter {
+  from {
+    opacity: 0;
+    transform: translateY(10px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
+  body.page-transition-ready,
+  body.page-transition-ready.page-leaving {
+    animation: none;
+    transition: none;
+  }
+}

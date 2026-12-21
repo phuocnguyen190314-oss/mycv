@@ -1,0 +1,620 @@
+<!doctype html>
+<html lang="vi">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Trang quản trị | Phuoc 3D Printer Shop</title>
+    <link rel="icon" type="image/jpeg" href="../image%203d%20printer/913906fe-27c8-4ab2-b9f5-dfc8d910026a.jfif">
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css">
+    <link rel="stylesheet" href="../CSS/admin.css">
+    <link rel="stylesheet" href="../CSS/page-transitions.css">
+  </head>
+  <body class="admin-body">
+    <aside class="admin-sidebar" id="adminSidebar">
+      <div class="brand d-flex align-items-center gap-2 px-3">
+        <img src="../image%203d%20printer/913906fe-27c8-4ab2-b9f5-dfc8d910026a.jfif" alt="">
+        <div>
+          <div class="fw-bold">PHUOC 3D</div>
+          <div class="small text-white-50">Trang quản trị</div>
+        </div>
+      </div>
+      <nav class="admin-nav py-3">
+        <a class="nav-link active" href="#dashboard"><i class="bi bi-grid-1x2-fill"></i>Tổng quan</a>
+        <a class="nav-link" href="#pageContentPanel"><i class="bi bi-layout-text-window-reverse"></i>Nội dung trang</a>
+        <a class="nav-link" href="#productsPanel"><i class="bi bi-box-seam"></i>Sản phẩm</a>
+        <a class="nav-link" href="#ordersPanel"><i class="bi bi-receipt"></i>Đơn hàng</a>
+        <a class="nav-link" href="#customersPanel"><i class="bi bi-people"></i>Khách hàng</a>
+        <a class="nav-link" href="./index.html"><i class="bi bi-shop"></i>Xem cửa hàng</a>
+      </nav>
+    </aside>
+    <div class="sidebar-backdrop" id="sidebarBackdrop"></div>
+
+    <main class="admin-main">
+      <header class="admin-topbar d-flex align-items-center justify-content-between px-3 px-lg-4">
+        <div class="d-flex align-items-center gap-2">
+          <button class="btn btn-light d-lg-none" id="sidebarToggle" type="button" aria-label="Mở menu">
+            <i class="bi bi-list fs-4"></i>
+          </button>
+          <h1 class="h5 fw-bold mb-0" id="pageTitle">Tổng quan</h1>
+        </div>
+        <div class="dropdown">
+          <button class="btn btn-light dropdown-toggle d-flex align-items-center gap-2" type="button" data-bs-toggle="dropdown">
+            <span class="rounded-circle bg-primary text-white d-inline-flex align-items-center justify-content-center" style="width:38px;height:38px">PH</span>
+            <span class="d-none d-sm-inline fw-semibold">Quản trị viên</span>
+          </button>
+          <ul class="dropdown-menu dropdown-menu-end">
+            <li><button class="dropdown-item" id="logoutButton" type="button"><i class="bi bi-box-arrow-right me-2"></i>Đăng xuất</button></li>
+          </ul>
+        </div>
+      </header>
+
+      <div class="container-fluid p-3 p-lg-4">
+        <section id="dashboard">
+          <div class="d-flex align-items-end justify-content-between mb-3">
+            <div>
+              <p class="text-primary fw-semibold mb-1">Xin chào, đây là Admin!</p>
+              <h2 class="h4 fw-bold mb-0">Bảng điều khiển</h2>
+            </div>
+          </div>
+
+          <div class="row g-3 mb-4">
+            <div class="col-sm-6 col-xl-3">
+              <article class="stat-card p-3 d-flex align-items-center gap-3">
+                <span class="stat-icon bg-primary bg-opacity-10 text-primary"><i class="bi bi-currency-dollar"></i></span>
+                <div><div class="text-secondary small">Doanh thu</div><div class="h4 fw-bold mb-0">84.2 tr</div></div>
+              </article>
+            </div>
+            <div class="col-sm-6 col-xl-3">
+              <article class="stat-card p-3 d-flex align-items-center gap-3">
+                <span class="stat-icon bg-success bg-opacity-10 text-success"><i class="bi bi-bag-check"></i></span>
+                <div><div class="text-secondary small">Đơn hàng</div><div class="h4 fw-bold mb-0" id="orderCount">128</div></div>
+              </article>
+            </div>
+            <div class="col-sm-6 col-xl-3">
+              <article class="stat-card p-3 d-flex align-items-center gap-3">
+                <span class="stat-icon bg-warning bg-opacity-10 text-warning"><i class="bi bi-box-seam"></i></span>
+                <div><div class="text-secondary small">Sản phẩm</div><div class="h4 fw-bold mb-0" id="productCount">24</div></div>
+              </article>
+            </div>
+            <div class="col-sm-6 col-xl-3">
+              <article class="stat-card p-3 d-flex align-items-center gap-3">
+                <span class="stat-icon bg-info bg-opacity-10 text-info"><i class="bi bi-person-check"></i></span>
+                <div><div class="text-secondary small">Khách hàng</div><div class="h4 fw-bold mb-0">1.842</div></div>
+              </article>
+            </div>
+          </div>
+
+        </section>
+
+        <section class="mt-4" id="pageContentPanel" aria-labelledby="pageContentHeading">
+          <div class="d-flex flex-column flex-sm-row align-items-sm-center justify-content-between gap-3 mb-3">
+            <div>
+              <p class="text-primary fw-semibold mb-1">Quản lý giao diện</p>
+              <h2 class="h4 fw-bold mb-0" id="pageContentHeading">Nội dung trang</h2>
+            </div>
+            <div class="d-flex align-items-center gap-2">
+              <button class="btn btn-outline-secondary" id="resetPageContent" type="button"><i class="bi bi-arrow-counterclockwise me-1"></i>Khôi phục</button>
+              <button class="btn btn-primary" id="savePageContent" type="button"><i class="bi bi-check-lg me-1"></i>Lưu nội dung</button>
+            </div>
+          </div>
+          <div class="admin-panel p-3 p-lg-4">
+            <div class="mb-4">
+              <label class="form-label fw-semibold" for="pageContentSelect">Chọn trang</label>
+              <select class="form-select" id="pageContentSelect">
+                <option value="home">Trang chủ</option>
+                <option value="fdm">Máy in FDM</option>
+                <option value="resin">Máy in Resin</option>
+                <option value="accessories">Phụ kiện & Nhựa in</option>
+              </select>
+            </div>
+            <div class="row g-3" id="pageContentFields"></div>
+          </div>
+        </section>
+
+        <section class="mt-4" id="productsPanel" aria-labelledby="productsHeading">
+          <div class="d-flex flex-column flex-sm-row align-items-sm-center justify-content-between gap-3 mb-3">
+            <div>
+              <p class="text-primary fw-semibold mb-1">Quản lý kho hàng</p>
+              <h2 class="h4 fw-bold mb-0" id="productsHeading">Sản phẩm</h2>
+            </div>
+            <button class="btn btn-primary" type="button" data-bs-toggle="modal" data-bs-target="#productModal">
+              <i class="bi bi-plus-lg me-1"></i>Thêm sản phẩm
+            </button>
+          </div>
+          <div class="admin-panel">
+            <div class="p-3 border-bottom">
+              <div class="d-flex flex-column flex-sm-row justify-content-between gap-3">
+                <div class="btn-group" id="productTabs" role="group" aria-label="Nhóm sản phẩm">
+                  <button class="btn btn-outline-primary active" type="button" data-category="Máy in FDM">FDM</button>
+                  <button class="btn btn-outline-primary" type="button" data-category="Máy in Resin">SLA/Resin</button>
+                  <button class="btn btn-outline-primary" type="button" data-category="ACCESSORY">Nhựa & Phụ kiện</button>
+                </div>
+                <input class="form-control form-control-sm" id="productSearch" type="search" placeholder="Tìm trong tất cả sản phẩm..." aria-label="Tìm sản phẩm trong tất cả danh mục" style="max-width:260px">
+              </div>
+            </div>
+            <div class="table-responsive">
+              <table class="table admin-table mb-0">
+                <thead class="table-light"><tr><th>Sản phẩm</th><th>Danh mục</th><th>Giá</th><th>Số lượng còn lại</th><th></th></tr></thead>
+                <tbody id="productTable"></tbody>
+              </table>
+            </div>
+          </div>
+        </section>
+
+        <section class="mt-5" id="ordersPanel" aria-labelledby="ordersHeading">
+          <div class="mb-3">
+            <p class="text-primary fw-semibold mb-1">Theo dõi bán hàng</p>
+            <h2 class="h4 fw-bold mb-0" id="ordersHeading">Đơn hàng</h2>
+          </div>
+          <div class="admin-panel">
+            <div class="p-3 border-bottom d-flex flex-column flex-sm-row justify-content-between gap-2">
+              <h3 class="h6 fw-bold mb-0">Danh sách đơn hàng mẫu</h3>
+              <span class="small text-secondary">Đổi trạng thái sẽ được lưu trên trình duyệt này.</span>
+            </div>
+            <div class="table-responsive">
+              <table class="table admin-table mb-0">
+                <thead class="table-light">
+                  <tr><th>Mã đơn</th><th>Khách hàng</th><th>Sản phẩm</th><th>Tổng tiền</th><th>Trạng thái</th></tr>
+                </thead>
+                <tbody id="orderTable"></tbody>
+              </table>
+            </div>
+          </div>
+        </section>
+
+        <section class="mt-5" id="customersPanel" aria-labelledby="customersHeading">
+          <div class="mb-3">
+            <p class="text-primary fw-semibold mb-1">Thông tin người mua</p>
+            <h2 class="h4 fw-bold mb-0" id="customersHeading">Khách hàng</h2>
+          </div>
+          <div class="admin-panel p-3 p-lg-4">
+            <div class="row g-3">
+              <div class="col-md-4">
+                <div class="d-flex align-items-center gap-3">
+                  <span class="stat-icon bg-primary bg-opacity-10 text-primary"><i class="bi bi-person-plus"></i></span>
+                  <div><div class="text-secondary small">Khách mới tháng này</div><div class="h5 fw-bold mb-0">126</div></div>
+                </div>
+              </div>
+              <div class="col-md-4">
+                <div class="d-flex align-items-center gap-3">
+                  <span class="stat-icon bg-success bg-opacity-10 text-success"><i class="bi bi-person-check"></i></span>
+                  <div><div class="text-secondary small">Đang hoạt động</div><div class="h5 fw-bold mb-0">1.842</div></div>
+                </div>
+              </div>
+              <div class="col-md-4">
+                <div class="d-flex align-items-center gap-3">
+                  <span class="stat-icon bg-warning bg-opacity-10 text-warning"><i class="bi bi-star"></i></span>
+                  <div><div class="text-secondary small">Khách thân thiết</div><div class="h5 fw-bold mb-0">342</div></div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </section>
+      </div>
+    </main>
+
+    <div class="modal fade" id="productModal" tabindex="-1" aria-labelledby="productModalLabel" aria-hidden="true">
+      <div class="modal-dialog">
+        <form class="modal-content" id="productForm">
+          <div class="modal-header">
+            <h2 class="modal-title fs-5" id="productModalLabel">Thêm sản phẩm</h2>
+            <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Đóng"></button>
+          </div>
+          <div class="modal-body">
+            <input type="hidden" id="editingProductId">
+            <div class="mb-3"><label class="form-label" for="productName">Tên sản phẩm</label><input class="form-control" id="productName" required></div>
+            <div class="mb-3"><label class="form-label" for="productCategory">Trang sản phẩm</label><select class="form-select" id="productCategory"><option>Máy in FDM</option><option>Máy in Resin</option><option>Nhựa in</option><option>Phụ kiện</option></select></div>
+            <div class="mb-3"><label class="form-label" for="productDescription">Mô tả ngắn</label><textarea class="form-control" id="productDescription" rows="2" placeholder="Thông tin nổi bật của sản phẩm"></textarea></div>
+            <div class="mb-3">
+              <label class="form-label" for="productImage">Hình ảnh sản phẩm</label>
+              <input class="form-control" id="productImage" type="file" accept="image/*">
+              <div class="form-text">Chọn hình PNG, JPG, WEBP hoặc định dạng ảnh khác.</div>
+              <img class="mt-2 d-none rounded border" id="productImagePreview" alt="Xem trước hình sản phẩm" style="width:96px;height:96px;object-fit:contain;background:#f1f5f9;padding:6px">
+            </div>
+            <div class="row g-3">
+              <div class="col-6"><label class="form-label" for="productPrice">Giá (đ)</label><input class="form-control" id="productPrice" type="number" min="0" required></div>
+              <div class="col-6"><label class="form-label" for="productStock">Tồn kho</label><input class="form-control" id="productStock" type="number" min="0" value="10" required></div>
+            </div>
+          </div>
+          <div class="modal-footer"><button class="btn btn-secondary" type="button" data-bs-dismiss="modal">Hủy</button><button class="btn btn-primary" type="submit">Lưu sản phẩm</button></div>
+        </form>
+      </div>
+    </div>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="../JS/admin-products.js"></script>
+    <script>
+      if (sessionStorage.getItem("phuoc3d_admin") !== "true") {
+        window.location.replace("./login.html");
+      }
+
+      const storageKey = "phuoc3d_products";
+      const ordersStorageKey = "phuoc3d_demo_orders";
+      const pageContentStorageKey = "phuoc3d_page_content";
+      const pageContentSchema = {
+        home: [
+          { key: "home.hero.title", label: "Tiêu đề giới thiệu", type: "title" },
+          { key: "home.hero.description", label: "Mô tả giới thiệu", type: "text" },
+          { key: "home.features.title", label: "Tiêu đề tính năng", type: "title" },
+          { key: "home.features.description", label: "Mô tả tính năng", type: "text" },
+          { key: "home.products.title", label: "Tiêu đề sản phẩm", type: "title" },
+          { key: "home.products.description", label: "Mô tả sản phẩm", type: "text" }
+        ],
+        fdm: [
+          { key: "fdm.header.title", label: "Tiêu đề trang FDM", type: "title" },
+          { key: "fdm.header.description", label: "Mô tả trang FDM", type: "text" },
+          { key: "fdm.managed.title", label: "Tiêu đề sản phẩm cập nhật", type: "title" }
+        ],
+        resin: [
+          { key: "resin.header.title", label: "Tiêu đề trang Resin", type: "title" },
+          { key: "resin.header.description", label: "Mô tả trang Resin", type: "text" },
+          { key: "resin.managed.title", label: "Tiêu đề sản phẩm cập nhật", type: "title" }
+        ],
+        accessories: [
+          { key: "accessories.hero.eyebrow", label: "Dòng giới thiệu phụ đề", type: "title" },
+          { key: "accessories.hero.title", label: "Tiêu đề trang phụ kiện", type: "title" },
+          { key: "accessories.hero.description", label: "Mô tả trang phụ kiện", type: "text" },
+          { key: "accessories.filament.title", label: "Tiêu đề nhựa in FDM", type: "title" },
+          { key: "accessories.filament.description", label: "Mô tả nhựa in FDM", type: "text" },
+          { key: "accessories.managed.title", label: "Tiêu đề sản phẩm cập nhật", type: "title" }
+        ]
+      };
+      const defaultPageContent = {
+        "home.hero.title": "Máy In 3D Thế Hệ Mới",
+        "home.hero.description": "In ấn chính xác, tốc độ vượt trội và hỗ trợ đa dạng chất liệu cho mọi dự án sáng tạo.",
+        "home.features.title": "Tại Sao Chọn Máy In 3D Của Chúng Tôi?",
+        "home.features.description": "Được thiết kế tối ưu cho cả công việc sáng tạo lẫn sản xuất quy mô nhỏ",
+        "home.products.title": "Chọn Máy In 3D Phù Hợp",
+        "home.products.description": "Khám phá các dòng máy FDM và Resin dành cho nhiều nhu cầu sáng tạo",
+        "fdm.header.title": "Máy in 3D công nghệ FDM",
+        "fdm.header.description": "Lựa chọn máy in phù hợp cho dự án sáng tạo và sản xuất của bạn.",
+        "fdm.managed.title": "Sản phẩm FDM mới",
+        "resin.header.title": "Máy in 3D công nghệ Resin",
+        "resin.header.description": "In chi tiết sắc nét, bề mặt mịn cho mô hình, tượng và sản phẩm kích thước nhỏ.",
+        "resin.managed.title": "Sản phẩm Resin mới",
+        "accessories.hero.eyebrow": "Vật tư và phụ kiện",
+        "accessories.hero.title": "Phụ kiện & Nhựa in 3D",
+        "accessories.hero.description": "Tìm vật liệu và phụ kiện phù hợp để bắt đầu, duy trì và hoàn thiện các dự án in 3D.",
+        "accessories.filament.title": "Nhựa in FDM",
+        "accessories.filament.description": "Tham khảo các màu và cuộn nhựa đang có hình ảnh trong cửa hàng.",
+        "accessories.managed.title": "Sản phẩm Nhựa & Phụ kiện mới"
+      };
+      const defaultOrders = [
+        { id: "DH1028", customer: "Nguyễn Văn An", product: "Bambu Lab X1 Carbon", total: 12900000, status: "Đã thanh toán" },
+        { id: "DH1027", customer: "Lê Thị Bình", product: "ELEGOO Mars Resin", total: 8800000, status: "Đang xử lý" },
+        { id: "DH1026", customer: "Trần Minh Khoa", product: "SparkX-I7 FDM", total: 5500000, status: "Đang giao" }
+      ];
+      const staticProducts = window.PHUOC3D_STATIC_PRODUCTS || [];
+      let products = JSON.parse(localStorage.getItem(storageKey) || "null");
+      const isInitialized = localStorage.getItem("phuoc3d_products_initialized") === "true";
+      const catalogVersion = localStorage.getItem("phuoc3d_catalog_version") || "1";
+
+      if (!Array.isArray(products) || !isInitialized) {
+        products = staticProducts.map((product) => ({ ...product }));
+        if (Array.isArray(JSON.parse(localStorage.getItem(storageKey) || "null"))) {
+          const existingProducts = JSON.parse(localStorage.getItem(storageKey) || "[]");
+          const customProducts = existingProducts.filter((product) =>
+            !staticProducts.some((defaultProduct) => defaultProduct.name === product.name)
+          );
+          products = [...customProducts, ...products];
+        }
+      } else if (catalogVersion !== "3") {
+        const existingCustomNames = new Set(products.map((product) => product.name));
+        const addedStaticProducts = catalogVersion === "2"
+          ? []
+          : staticProducts
+              .filter((product) => product.category === "Nhựa in" || product.category === "Phụ kiện")
+              .filter((product) => !existingCustomNames.has(product.name));
+        products = [...products, ...addedStaticProducts];
+        const maintenanceTool = staticProducts.find((product) => product.id === "acc-dung-cu");
+        if (maintenanceTool && !products.some((product) =>
+          product.id === maintenanceTool.id || product.name === maintenanceTool.name
+        )) {
+          products.push(maintenanceTool);
+        }
+      }
+      localStorage.setItem(storageKey, JSON.stringify(products));
+      localStorage.setItem("phuoc3d_products_initialized", "true");
+      localStorage.setItem("phuoc3d_catalog_version", "3");
+
+      function formatPrice(price) {
+        return new Intl.NumberFormat("vi-VN").format(price) + " đ";
+      }
+
+      function getPageContent() {
+        try {
+          return JSON.parse(localStorage.getItem(pageContentStorageKey) || "{}");
+        } catch (error) {
+          console.error("Không thể đọc nội dung trang.", error);
+          return {};
+        }
+      }
+
+      function escapeHtml(value) {
+        return String(value)
+          .replaceAll("&", "&amp;")
+          .replaceAll("<", "&lt;")
+          .replaceAll(">", "&gt;");
+      }
+
+      function renderPageContentFields() {
+        const page = document.getElementById("pageContentSelect").value;
+        const savedContent = getPageContent();
+        const fields = pageContentSchema[page] || [];
+
+        document.getElementById("pageContentFields").innerHTML = fields.map((field) => `
+          <div class="col-md-${field.type === "title" ? "6" : "12"}">
+            <label class="form-label fw-semibold" for="content-${field.key}">${escapeHtml(field.label)}</label>
+            <textarea
+              class="form-control content-editor ${field.type === "title" ? "content-editor-title" : ""}"
+              id="content-${field.key}"
+              data-content-key="${field.key}"
+              rows="${field.type === "title" ? "2" : "3"}"
+            >${escapeHtml(savedContent[field.key] ?? defaultPageContent[field.key] ?? "")}</textarea>
+          </div>
+        `).join("");
+      }
+
+      document.getElementById("pageContentSelect").addEventListener("change", renderPageContentFields);
+
+      document.getElementById("savePageContent").addEventListener("click", () => {
+        const content = getPageContent();
+        document.querySelectorAll("[data-content-key]").forEach((field) => {
+          content[field.dataset.contentKey] = field.value.trim();
+        });
+        localStorage.setItem(pageContentStorageKey, JSON.stringify(content));
+
+        const button = document.getElementById("savePageContent");
+        button.innerHTML = '<i class="bi bi-check2-all me-1"></i>Đã lưu';
+        button.classList.add("btn-success");
+        button.classList.remove("btn-primary");
+        window.setTimeout(() => {
+          button.innerHTML = '<i class="bi bi-check-lg me-1"></i>Lưu nội dung';
+          button.classList.remove("btn-success");
+          button.classList.add("btn-primary");
+        }, 1600);
+      });
+
+      document.getElementById("resetPageContent").addEventListener("click", () => {
+        const page = document.getElementById("pageContentSelect").value;
+        const content = getPageContent();
+        (pageContentSchema[page] || []).forEach((field) => {
+          content[field.key] = defaultPageContent[field.key] || "";
+        });
+        localStorage.setItem(pageContentStorageKey, JSON.stringify(content));
+        renderPageContentFields();
+      });
+
+      function renderOrders() {
+        let orders;
+        try {
+          orders = JSON.parse(localStorage.getItem(ordersStorageKey) || "null");
+        } catch (error) {
+          console.error("Không thể đọc danh sách đơn hàng mẫu.", error);
+          orders = null;
+        }
+        if (!Array.isArray(orders)) orders = defaultOrders;
+
+        const statusOptions = ["Đang xử lý", "Đang giao", "Đã thanh toán", "Đã hủy"];
+        document.getElementById("orderTable").innerHTML = orders.map((order) => `
+          <tr>
+            <td><strong>#${order.id}</strong></td>
+            <td>${order.customer}</td>
+            <td>${order.product}</td>
+            <td><strong>${formatPrice(order.total)}</strong></td>
+            <td>
+              <select class="form-select form-select-sm order-status" data-order-id="${order.id}" aria-label="Trạng thái đơn ${order.id}" style="max-width:180px">
+                ${statusOptions.map((status) => `<option ${order.status === status ? "selected" : ""}>${status}</option>`).join("")}
+              </select>
+            </td>
+          </tr>
+        `).join("");
+      }
+
+      document.getElementById("orderTable").addEventListener("change", (event) => {
+        const statusSelect = event.target.closest(".order-status");
+        if (!statusSelect) return;
+
+        const orders = JSON.parse(localStorage.getItem(ordersStorageKey) || JSON.stringify(defaultOrders));
+        const updatedOrders = orders.map((order) =>
+          order.id === statusSelect.dataset.orderId ? { ...order, status: statusSelect.value } : order
+        );
+        localStorage.setItem(ordersStorageKey, JSON.stringify(updatedOrders));
+      });
+
+      function renderProducts(query = "") {
+        const table = document.getElementById("productTable");
+        const searchTerm = query.trim().toLocaleLowerCase("vi");
+        const filtered = products.filter((product) => {
+          const belongsToPage = !searchTerm || (
+            activeCategory === "ACCESSORY"
+              ? product.category === "Nhựa in" || product.category === "Phụ kiện"
+              : product.category === activeCategory
+          );
+          const searchableText = [
+            product.name,
+            product.originalName,
+            product.category,
+            product.description
+          ].filter(Boolean).join(" ").toLocaleLowerCase("vi");
+          const matchesSearch = !searchTerm || searchableText.includes(searchTerm);
+          return belongsToPage && matchesSearch;
+        });
+
+        table.innerHTML = filtered.map((product) => `
+          <tr>
+            <td><div class="d-flex align-items-center gap-2"><img class="product-thumb" src="${product.image}" alt=""><strong>${product.name}</strong></div></td>
+            <td><span class="text-secondary">${product.category}</span></td>
+            <td><strong>${formatPrice(product.price)}</strong></td>
+            <td><span class="badge ${product.stock > 5 ? "text-bg-success" : "text-bg-warning"}">${product.stock}</span></td>
+            <td>
+              <div class="d-flex justify-content-end gap-1">
+                <button class="btn btn-sm btn-outline-primary edit-product" data-id="${product.id}" type="button" aria-label="Sửa ${product.name}"><i class="bi bi-pencil"></i></button>
+                <button class="btn btn-sm btn-outline-danger delete-product" data-id="${product.id}" type="button" aria-label="Xóa ${product.name}"><i class="bi bi-trash"></i></button>
+              </div>
+            </td>
+          </tr>
+        `).join("") || '<tr><td colspan="5" class="text-center text-secondary py-4">Không tìm thấy sản phẩm.</td></tr>';
+
+        document.getElementById("productCount").textContent = products.length;
+      }
+
+      document.getElementById("productSearch").addEventListener("input", (event) => renderProducts(event.target.value));
+
+      let activeCategory = "Máy in FDM";
+
+      document.querySelectorAll('[data-bs-target="#productModal"]').forEach((addProductButton) => {
+        addProductButton.addEventListener("click", () => {
+        document.getElementById("editingProductId").value = "";
+        document.getElementById("productModalLabel").textContent = "Thêm sản phẩm";
+        document.getElementById("productForm").reset();
+        document.getElementById("productCategory").value =
+          activeCategory === "ACCESSORY" ? "Nhựa in" : activeCategory;
+        document.getElementById("productStock").value = "10";
+        selectedProductImage = "";
+        document.getElementById("productImagePreview").classList.add("d-none");
+        });
+      });
+
+      document.getElementById("productTabs").addEventListener("click", (event) => {
+        const button = event.target.closest("[data-category]");
+        if (!button) return;
+        document.querySelectorAll("#productTabs [data-category]").forEach((item) => item.classList.remove("active"));
+        button.classList.add("active");
+        activeCategory = button.dataset.category;
+        renderProducts(document.getElementById("productSearch").value);
+      });
+
+      let selectedProductImage = "";
+
+      document.getElementById("productImage").addEventListener("change", (event) => {
+        const file = event.target.files[0];
+        if (!file) {
+          selectedProductImage = "";
+          document.getElementById("productImagePreview").classList.add("d-none");
+          return;
+        }
+
+        if (!file.type.startsWith("image/")) {
+          event.target.value = "";
+          selectedProductImage = "";
+          alert("Vui lòng chọn một tập tin hình ảnh.");
+          return;
+        }
+
+        const reader = new FileReader();
+        reader.onload = () => {
+          selectedProductImage = reader.result;
+          const preview = document.getElementById("productImagePreview");
+          preview.src = selectedProductImage;
+          preview.classList.remove("d-none");
+        };
+        reader.readAsDataURL(file);
+      });
+
+      document.getElementById("productTable").addEventListener("click", (event) => {
+        const deleteButton = event.target.closest(".delete-product");
+        const editButton = event.target.closest(".edit-product");
+
+        if (deleteButton) {
+          products = products.filter((product) => String(product.id) !== deleteButton.dataset.id);
+          localStorage.setItem(storageKey, JSON.stringify(products));
+          renderProducts(document.getElementById("productSearch").value);
+          return;
+        }
+
+        if (editButton) {
+          const product = products.find((item) => String(item.id) === editButton.dataset.id);
+          if (!product) return;
+          document.getElementById("editingProductId").value = String(product.id);
+          document.getElementById("productName").value = product.name;
+          document.getElementById("productCategory").value = product.category;
+          document.getElementById("productDescription").value = product.description || "";
+          document.getElementById("productPrice").value = product.price;
+          document.getElementById("productStock").value = product.stock;
+          document.getElementById("productModalLabel").textContent = "Sửa sản phẩm";
+          selectedProductImage = product.image || "";
+          const preview = document.getElementById("productImagePreview");
+          if (selectedProductImage) {
+            preview.src = selectedProductImage;
+            preview.classList.remove("d-none");
+          } else {
+            preview.classList.add("d-none");
+          }
+          bootstrap.Modal.getOrCreateInstance(document.getElementById("productModal")).show();
+        }
+      });
+
+      document.getElementById("productForm").addEventListener("submit", (event) => {
+        event.preventDefault();
+        const editingId = document.getElementById("editingProductId").value;
+        const productData = {
+          name: document.getElementById("productName").value.trim(),
+          category: document.getElementById("productCategory").value,
+          description: document.getElementById("productDescription").value.trim(),
+          price: Number(document.getElementById("productPrice").value),
+          stock: Number(document.getElementById("productStock").value),
+          source: "admin",
+          image: selectedProductImage || "../image%203d%20printer/913906fe-27c8-4ab2-b9f5-dfc8d910026a.jfif"
+        };
+
+        if (editingId) {
+          products = products.map((product) =>
+            String(product.id) === editingId
+              ? {
+                  ...product,
+                  ...productData,
+                  originalName: product.originalName || product.name,
+                  source: product.source || "static"
+                }
+              : product
+          );
+        } else {
+          products.unshift({ id: Date.now(), ...productData });
+        }
+        localStorage.setItem(storageKey, JSON.stringify(products));
+        event.target.reset();
+        document.getElementById("editingProductId").value = "";
+        document.getElementById("productModalLabel").textContent = "Thêm sản phẩm";
+        selectedProductImage = "";
+        document.getElementById("productImagePreview").classList.add("d-none");
+        bootstrap.Modal.getInstance(document.getElementById("productModal")).hide();
+        renderProducts();
+        renderOrders();
+      });
+
+      document.getElementById("logoutButton").addEventListener("click", () => {
+        sessionStorage.removeItem("phuoc3d_admin");
+        if (window.phuocTransitionTo) window.phuocTransitionTo("./login.html");
+        else window.location.href = "./login.html";
+      });
+
+      document.querySelectorAll(".admin-nav a[href^='#']").forEach((link) => {
+        link.addEventListener("click", () => {
+          document.getElementById("pageTitle").textContent = link.textContent.trim();
+          document.querySelectorAll(".admin-nav .nav-link").forEach((item) => item.classList.remove("active"));
+          link.classList.add("active");
+          sidebar.classList.remove("show");
+          backdrop.classList.remove("show");
+        });
+      });
+
+      const sidebar = document.getElementById("adminSidebar");
+      const backdrop = document.getElementById("sidebarBackdrop");
+      document.getElementById("sidebarToggle").addEventListener("click", () => {
+        sidebar.classList.add("show");
+        backdrop.classList.add("show");
+      });
+      backdrop.addEventListener("click", () => {
+        sidebar.classList.remove("show");
+        backdrop.classList.remove("show");
+      });
+
+      renderOrders();
+      renderProducts();
+      renderPageContentFields();
+    </script>
+    <script src="../JS/page-transitions.js"></script>
+  </body>
+</html>
