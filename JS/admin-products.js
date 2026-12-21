@@ -104,7 +104,7 @@
 
     const link = document.createElement("a");
     link.className = "btn btn-outline-primary w-100 fw-semibold";
-    link.href = "./index.html#contact";
+    link.href = "../index.html#contact";
     link.textContent = "Liên hệ đặt hàng";
 
     body.append(title, description, price, stock, link);
