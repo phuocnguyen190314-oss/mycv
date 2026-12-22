@@ -42,9 +42,9 @@
     { id: "acc-cuon-xanh-la", name: "Nhựa in cuộn - Xanh lá", category: "Nhựa in", price: 366000, stock: 20, image: "../printer%20accessories/vn-11134207-7ra0g-ma1gkfhifaroeb.jfif", source: "static" },
     { id: "acc-phrozen-aqua", name: "Phrozen Aqua Resin", category: "Nhựa in", price: 850000, stock: 12, image: "../printer%20accessories/image33-370x455-kkqffdbk1hzq-228x228.jpg", source: "static" },
     { id: "acc-creality-resin", name: "Creality HALOT High Rigid Resin", category: "Nhựa in", price: 364000, stock: 12, image: "../printer%20accessories/resin-high-rigid-2-600x600.webp", source: "static" },
-    { id: "acc-dau-phun", name: "Đầu phun và linh kiện", category: "Phụ kiện", price: 150000, stock: 30, image: "../image%203d%20printer/913906fe-27c8-4ab2-b9f5-dfc8d910026a.jfif", source: "static" },
-    { id: "acc-be-mat-ban", name: "Bề mặt bàn in", category: "Phụ kiện", price: 250000, stock: 30, image: "../image%203d%20printer/913906fe-27c8-4ab2-b9f5-dfc8d910026a.jfif", source: "static" },
-    { id: "acc-dung-cu", name: "Dụng cụ bảo trì", category: "Phụ kiện", price: 180000, stock: 30, image: "../image%203d%20printer/913906fe-27c8-4ab2-b9f5-dfc8d910026a.jfif", source: "static" }
+    { id: "acc-dau-phun", name: "Đầu phun và linh kiện", category: "Phụ kiện", price: 150000, stock: 30, image: "../image%203d%20printer/cach_chon_loai_dau_phun_phu_hop_102ea8e6bcf444599fcab0a04c040854.webp", source: "static" },
+    { id: "acc-be-mat-ban", name: "Bề mặt bàn in", category: "Phụ kiện", price: 250000, stock: 30, image: "../image%203d%20printer/Tam-pei-bambu.webp", source: "static" },
+    { id: "acc-dung-cu", name: "Dụng cụ bảo trì", category: "Phụ kiện", price: 180000, stock: 30, image: "../printer%20accessories/Gemini_Generated_Image_hzorp5hzorp5hzor.png", source: "static" }
   ];
 
   window.PHUOC3D_STATIC_PRODUCTS = STATIC_PRODUCTS;

@@ -1,0 +1,107 @@
+<!doctype html>
+<html lang="vi">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Chi tiết sản phẩm | Phuoc 3D Printer Shop</title>
+    <link rel="icon" type="image/jpeg" href="../image%203d%20printer/913906fe-27c8-4ab2-b9f5-dfc8d910026a.jfif">
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css">
+    <link rel="stylesheet" href="../CSS/product-detail.css">
+    <link rel="stylesheet" href="../CSS/page-transitions.css">
+    <link rel="stylesheet" href="../CSS/mobile.css">
+  </head>
+  <body class="product-detail-page">
+    <nav class="navbar bg-white border-bottom sticky-top">
+      <div class="container">
+        <a class="navbar-brand fw-bold text-primary" href="../index.html">
+          <img class="product-detail-logo me-2" src="../image%203d%20printer/913906fe-27c8-4ab2-b9f5-dfc8d910026a.jfif" alt="">
+          Phuoc 3D Printer Shop
+        </a>
+        <a class="btn btn-outline-primary" href="../index.html">
+          <i class="bi bi-arrow-left me-1" aria-hidden="true"></i>Tiếp tục mua sắm
+        </a>
+      </div>
+    </nav>
+
+    <main class="container py-4 py-lg-5">
+      <nav class="small text-secondary mb-3" aria-label="Điều hướng">
+        <a href="../index.html">Trang chủ</a>
+        <span class="mx-2">›</span>
+        <span id="detailBreadcrumbCategory">Sản phẩm</span>
+        <span class="mx-2">›</span>
+        <span id="detailBreadcrumbName" aria-current="page">Chi tiết sản phẩm</span>
+      </nav>
+
+      <section class="product-detail-card" aria-labelledby="detailName">
+        <div class="product-detail-gallery">
+          <div class="product-detail-main-image">
+            <img id="detailImage" alt="">
+          </div>
+          <div class="product-detail-thumbnails" id="detailThumbnails" aria-label="Ảnh sản phẩm"></div>
+          <button class="product-detail-favorite" id="favoriteButton" type="button" aria-pressed="false">
+            <i class="bi bi-heart" aria-hidden="true"></i>
+            <span>Yêu thích</span>
+          </button>
+        </div>
+
+        <div class="product-detail-info">
+          <h1 class="h3 mb-3" id="detailName">Chi tiết sản phẩm</h1>
+          <div class="product-detail-rating mb-3">
+            <span class="text-primary fw-semibold">Phuoc 3D</span>
+            <span class="text-secondary border-start ps-3">Thông tin sản phẩm</span>
+          </div>
+
+          <div class="product-detail-price mb-4">
+            <span id="detailPrice">Liên hệ để biết giá</span>
+          </div>
+
+          <dl class="product-detail-facts">
+            <div>
+              <dt><i class="bi bi-truck me-2" aria-hidden="true"></i>Vận chuyển</dt>
+              <dd>Liên hệ để xác nhận phí và thời gian giao hàng</dd>
+            </div>
+            <div>
+              <dt><i class="bi bi-shield-check me-2" aria-hidden="true"></i>An tâm mua sắm</dt>
+              <dd>Tư vấn trước khi đặt hàng</dd>
+            </div>
+            <div>
+              <dt><i class="bi bi-tag me-2" aria-hidden="true"></i>Danh mục</dt>
+              <dd id="detailCategory">Sản phẩm</dd>
+            </div>
+            <div id="detailStockRow" hidden>
+              <dt><i class="bi bi-box-seam me-2" aria-hidden="true"></i>Tình trạng</dt>
+              <dd id="detailStock"></dd>
+            </div>
+            <div class="product-detail-quantity-row">
+              <dt>Số lượng</dt>
+              <dd class="quantity-control">
+                <button id="quantityDecrease" type="button" aria-label="Giảm số lượng">−</button>
+                <input id="quantityInput" type="number" min="1" value="1" inputmode="numeric" aria-label="Số lượng sản phẩm">
+                <button id="quantityIncrease" type="button" aria-label="Tăng số lượng">+</button>
+              </dd>
+            </div>
+          </dl>
+
+          <div class="product-detail-actions">
+            <button class="btn btn-outline-danger btn-lg" id="addToCartButton" type="button">
+              <i class="bi bi-cart-plus me-2" aria-hidden="true"></i>Thêm vào giỏ hàng
+            </button>
+            <a class="btn btn-danger btn-lg" id="buyNowButton" href="../index.html#contact">Mua ngay</a>
+          </div>
+
+          <p class="small text-secondary mt-3 mb-0" id="detailNotice" role="status" aria-live="polite"></p>
+        </div>
+      </section>
+
+      <section class="product-description-card mt-4" aria-labelledby="descriptionHeading">
+        <h2 class="h5 fw-bold mb-3" id="descriptionHeading">Mô tả sản phẩm</h2>
+        <p class="text-secondary mb-0" id="detailDescription">Thông tin chi tiết sản phẩm.</p>
+      </section>
+    </main>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="../JS/product-detail.js"></script>
+    <script src="../JS/page-transitions.js"></script>
+  </body>
+</html>
